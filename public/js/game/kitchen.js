@@ -16,7 +16,7 @@ const KitchenGame = (() => {
     { id: 'butter', icon: '🧈', name: '버터' }
   ];
   const ASSET_ROOT = 'assets/images/kitchen/';
-  const art = (name, alt = '') => `<img class="kitchen-art" src="${ASSET_ROOT}${name}.png" alt="${alt}" draggable="false">`;
+  const art = (name, alt = '') => `<img class="kitchen-art" src="${ASSET_ROOT}${name}.webp" alt="${alt}" draggable="false">`;
   const ingredientArt = id => art(id === 'eye' ? 'eyeball' : id, lookup(id)?.name || id);
   const dishArt = id => art(({pumpkin:'pumpkin_soup',eye:'eyeball_stew',bat:'bat_pie'})[id], recipe(id)?.name || id);
   const potArt = state => art(state === 'empty' ? 'pot_idle' : 'pot_magic', '마법 가마솥');

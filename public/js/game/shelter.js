@@ -33,7 +33,7 @@ const ShelterGame = (() => {
           <button type="button" class="shelter-cat" aria-label="검은 고양이 쓰다듬기">
             <img
               class="shelter-cat-art"
-              src="assets/images/shelter/cat_cold.png"
+              src="assets/images/shelter/cat_cold.webp"
               alt="새침한 표정의 검은 고양이"
               draggable="false"
             >
@@ -73,7 +73,7 @@ const ShelterGame = (() => {
         purr: '눈을 감고 고로롱하는 검은 고양이',
         happy: '행복하게 웃는 검은 고양이'
       };
-      catArt.src = `assets/images/shelter/cat_${mood}.png`;
+      catArt.src = `assets/images/shelter/cat_${mood}.webp`;
       catArt.alt = moodLabels[mood];
       count.textContent = `${petCount} / ${REQUIRED_PETS}`;
       progress.setAttribute('aria-valuenow', String(petCount));

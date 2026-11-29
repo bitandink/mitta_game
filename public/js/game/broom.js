@@ -25,10 +25,10 @@ const BroomGame = (() => {
     RING_SPEED = 175;
   const SPRITE_PATH = 'assets/images/broom/';
   const spriteFiles = {
-    ring: SPRITE_PATH + 'broom_ring.png',
-    bat: SPRITE_PATH + 'broom_bat.png',
-    parking: SPRITE_PATH + 'parking.png',
-    witch: SPRITE_PATH + 'broom_witch.png',
+    ring: SPRITE_PATH + 'broom_ring.webp',
+    bat: SPRITE_PATH + 'broom_bat.webp',
+    parking: SPRITE_PATH + 'parking.webp',
+    witch: SPRITE_PATH + 'broom_witch.webp',
   };
   const sprites = {};
   Object.entries(spriteFiles).forEach(([key, src]) => {

@@ -3091,7 +3091,7 @@
 
 /* Stage 01 — illustration on modal content, translucent navy on game UI */
 .modal_content:has(#modalBody .candy-game) {
-  background-image: url('../assets/images/candy/candy_background.png');
+  background-image: url('../assets/images/candy/candy_background.webp');
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -3118,7 +3118,7 @@
 /* Stage 02 — Burning Cave illustration layer */
 /* Stage 02: illustration on modal, solid navy on the game section */
 .modal_content:has(#modalBody .cave-game) {
-  background-image: linear-gradient(rgba(20, 12, 34, .35), rgba(20, 12, 34, .55)), url('../assets/images/cave/cave_background.png');
+  background-image: linear-gradient(rgba(20, 12, 34, .35), rgba(20, 12, 34, .55)), url('../assets/images/cave/cave_background.webp');
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -3197,7 +3197,7 @@
   min-height: 340px;
   background-image:
     linear-gradient(180deg, rgba(26, 14, 45, .18), rgba(26, 14, 45, .62)),
-    url("../assets/images/shelter/shelter_background.png");
+    url("../assets/images/shelter/shelter_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3240,7 +3240,7 @@
 
 /* Stage 03 — illustration behind the translucent game UI */
 #modalBody:has(> .potion-game) {
-  background-image: url("../assets/images/potion/potion_background.png");
+  background-image: url("../assets/images/potion/potion_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3251,7 +3251,7 @@
 
 /* Stage 04 — illustration on modal body, translucent navy game UI */
 #modalBody:has(> .treat-game) {
-  background-image: url("../assets/images/treat/treat_background.png");
+  background-image: url("../assets/images/treat/treat_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3260,8 +3260,8 @@
 }
 
 /* Stage 05: only the 3rd (purr) and 4th (happy) cat illustrations sit lower. */
-.shelter-cat-art[src$="/cat_purr.png"],
-.shelter-cat-art[src$="/cat_happy.png"] {
+.shelter-cat-art[src$="/cat_purr.webp"],
+.shelter-cat-art[src$="/cat_happy.webp"] {
   transform: translateY(12px);
 }
 
@@ -3273,7 +3273,7 @@
 
 /* CANDY */
 .modal_content:has(#modalBody .candy-game) {
-  background-image: url("../assets/images/candy/candy_background.png");
+  background-image: url("../assets/images/candy/candy_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3281,7 +3281,7 @@
 
 /* CAVE */
 .modal_content:has(#modalBody .cave-game) {
-  background-image: url("../assets/images/cave/cave_background.png");
+  background-image: url("../assets/images/cave/cave_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3289,7 +3289,7 @@
 
 /* POTION */
 .modal_content:has(#modalBody .potion-game) {
-  background-image: url("../assets/images/potion/potion_background.png");
+  background-image: url("../assets/images/potion/potion_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3297,7 +3297,7 @@
 
 /* TREAT */
 .modal_content:has(#modalBody .treat-game) {
-  background-image: url("../assets/images/treat/treat_background.png");
+  background-image: url("../assets/images/treat/treat_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3305,7 +3305,7 @@
 
 /* SHELTER */
 .modal_content:has(#modalBody .shelter-game) {
-  background-image: url("../assets/images/shelter/shelter_background.png");
+  background-image: url("../assets/images/shelter/shelter_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3313,7 +3313,7 @@
 
 /* CAKE */
 .modal_content:has(#modalBody .cake-game) {
-  background-image: url("../assets/images/cake/cake_background.png");
+  background-image: url("../assets/images/cake/cake_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3321,7 +3321,7 @@
 
 /* HUT */
 .modal_content:has(#modalBody .hut-game) {
-  background-image: url("../assets/images/hut/hut_background.png");
+  background-image: url("../assets/images/hut/hut_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3329,7 +3329,7 @@
 
 /* BROOM */
 .modal_content:has(#modalBody .broom-game) {
-  background-image: url("../assets/images/broom/broom_background.png");
+  background-image: url("../assets/images/broom/broom_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3337,7 +3337,7 @@
 
 /* KITCHEN */
 .modal_content:has(#modalBody .kitchen-game) {
-  background-image: url("../assets/images/kitchen/kitchen_background.png");
+  background-image: url("../assets/images/kitchen/kitchen_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3345,7 +3345,7 @@
 
 /* HAT */
 .modal_content:has(#modalBody .hat-game) {
-  background-image: url("../assets/images/hat/hat_background.png");
+  background-image: url("../assets/images/hat/hat_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3353,7 +3353,7 @@
 
 /* GHOST */
 .modal_content:has(#modalBody .ghost-game) {
-  background-image: url("../assets/images/ghost/ghost_background.png");
+  background-image: url("../assets/images/ghost/ghost_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3361,7 +3361,7 @@
 
 /* FOREST */
 .modal_content:has(#modalBody .forest-game) {
-  background-image: url("../assets/images/forest/forest_background.png");
+  background-image: url("../assets/images/forest/forest_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3369,7 +3369,7 @@
 
 /* MOON */
 .modal_content:has(#modalBody .moon-game) {
-  background-image: url("../assets/images/moon/moon_background.png");
+  background-image: url("../assets/images/moon/moon_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3427,7 +3427,7 @@
    ================================================================ */
 .modal_content:has(#modalBody .cake-house) {
   max-width: 760px;
-  background-image: url("../assets/images/cake/cake_background.png");
+  background-image: url("../assets/images/cake/cake_background.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3467,7 +3467,7 @@
    Keep the common 84%-opaque navy UI and modal artwork convention.
    ============================================================== */
 .modal_content:has(#modalBody .hut-game) {
-  background-image: url("../assets/images/hut/hut_background.png");
+  background-image: url("../assets/images/hut/hut_background.webp");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -3482,7 +3482,7 @@
   content: "";
   position: absolute;
   inset: 3px;
-  background: url("../assets/images/hut/magic_circle.png") center / min(72%, 330px) no-repeat;
+  background: url("../assets/images/hut/magic_circle.webp") center / min(72%, 330px) no-repeat;
   opacity: 0;
   pointer-events: none;
   transition: opacity 1.4s ease;
@@ -3492,7 +3492,7 @@
 
 /* Stage 08 — keep the agreed shared modal background and translucent UI */
 .modal_content:has(#modalBody .broom-game) {
-  background-image: url("../assets/images/broom/broom_background.png") !important;
+  background-image: url("../assets/images/broom/broom_background.webp") !important;
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -3508,7 +3508,7 @@
 
 /* Stage 09 — witch's kitchen: stage-only illustrated modal and translucent UI */
 .modal_content:has(#modalBody .kitchen-game) {
-  background-image: url("../assets/images/kitchen/kitchen_background.png") !important;
+  background-image: url("../assets/images/kitchen/kitchen_background.webp") !important;
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -3554,7 +3554,7 @@
 
 /* Stage 10 — illustrated hat shuffle, scoped to this game only */
 .modal_content:has(#modalBody .hat-game) {
-  background-image: url("../assets/images/hat/hat_background.png") !important;
+  background-image: url("../assets/images/hat/hat_background.webp") !important;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -3617,7 +3617,7 @@
   box-sizing: border-box;
   width: min(900px, calc(100vw - 32px)) !important;
   max-width: min(900px, calc(100vw - 32px)) !important;
-  background-image: url("../assets/images/ghost/ghost_background.png") !important;
+  background-image: url("../assets/images/ghost/ghost_background.webp") !important;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -3658,7 +3658,7 @@
   box-sizing: border-box;
   width: min(900px, calc(100vw - 32px)) !important;
   max-width: min(900px, calc(100vw - 32px)) !important;
-  background-image: url("../assets/images/broom/broom_background.png") !important;
+  background-image: url("../assets/images/broom/broom_background.webp") !important;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -3706,7 +3706,7 @@
   box-sizing: border-box;
   width: min(850px, calc(100vw - 32px)) !important;
   max-width: min(850px, calc(100vw - 32px)) !important;
-  background-image: url("../assets/images/forest/forest_background.png") !important;
+  background-image: url("../assets/images/forest/forest_background.webp") !important;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3783,7 +3783,7 @@
 }
 
 /* Stage 13 · Moon observatory and Mitta Air finale (all styles stage-scoped). */
-.modal_content:has(#modalBody .moon-game){box-sizing:border-box;width:min(980px,calc(100vw - 24px))!important;max-width:min(980px,calc(100vw - 24px))!important;background:url('../assets/images/moon/moon_background.png') center/cover no-repeat!important;}
+.modal_content:has(#modalBody .moon-game){box-sizing:border-box;width:min(980px,calc(100vw - 24px))!important;max-width:min(980px,calc(100vw - 24px))!important;background:url('../assets/images/moon/moon_background.webp') center/cover no-repeat!important;}
 #modalBody .moon-game{box-sizing:border-box;max-width:920px;margin:auto;padding:18px;border-radius:18px;background:rgba(29,25,53,.84)!important;color:#f8edff;text-align:center;}
 #modalBody .moon-heading h3{margin:0 0 7px;color:#ffe6a2}#modalBody .moon-heading p{margin:0 0 12px}
 #modalBody .moon-altar-wrap{position:relative;width:min(100%,510px);aspect-ratio:1.2;margin:0 auto;filter:drop-shadow(0 0 15px rgba(205,147,255,.3));}
@@ -3800,8 +3800,8 @@
 #modalBody .moon-controls .moon-primary,#modalBody .moon-embedded-certificate .moon-primary{background:#7652a6;border-color:#d9b5ff;color:#fff}
 #modalBody .moon-status{min-height:24px;color:#ffe6aa;font-weight:600}#modalBody .moon-altar-wrap.moon-error{animation:moon-shake .4s}
 #modalBody .moon-cinematic{padding:14px}#modalBody .moon-scene{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;border-radius:15px;background-position:center;background-size:cover}
-#modalBody .moon-island{background-image:url('../assets/images/halloween_map.png')}
-#modalBody .moon-boarding{background-image:url('../assets/images/mittaair_side.png')}
+#modalBody .moon-island{background-image:url('../assets/images/halloween_map.webp')}
+#modalBody .moon-boarding{background-image:url('../assets/images/mittaair_side.webp')}
 #modalBody .moon-flight{background:#161235;isolation:isolate}#modalBody .moon-flight-picture{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;max-width:none;transform:translateX(-6%) scale(1.16);transform-origin:center;animation:moon-flight-scene-pan 4.2s linear forwards;filter:none} @keyframes moon-flight-scene-pan{from{transform:translateX(-6%) scale(1.16)}to{transform:translateX(6%) scale(1.16)}}
 #modalBody .moon-sky-dust{position:absolute;inset:0;overflow:hidden;pointer-events:none}#modalBody .moon-particle{position:absolute;top:-10%;width:7px;height:7px;border-radius:50%;background:#ffe7a3;box-shadow:0 0 12px 4px #f2baff;animation:moon-fall 5s linear infinite}
 #modalBody .moon-scene-title{position:absolute;bottom:9%;width:100%;font-weight:700;color:#fff2c7;text-shadow:0 2px 12px #321a56;font-size:clamp(17px,3vw,29px)}
@@ -3836,12 +3836,12 @@
 
 /* 엔딩 장면 이미지 경로 복구: 할로윈섬 → 탑승 → 기내 */
 #modalBody .moon-scene.moon-island {
- background-image: url('../assets/images/halloween_island_isometric.png') !important;
+ background-image: url('../assets/images/halloween_island_isometric.webp') !important;
  background-size: contain; background-repeat: no-repeat; background-position: center;
  background-color: #15102e;
 }
 #modalBody .moon-scene.moon-boarding {
- background-image: url('../assets/images/mittaair_side.png') !important;
+ background-image: url('../assets/images/mittaair_side.webp') !important;
  background-size: cover; background-position: center;
 }
 

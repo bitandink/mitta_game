@@ -216,13 +216,13 @@ const PASSENGER_STORAGE_KEY = 'mittaHalloweenPassengersV1';
 const CHARACTER_EMOJI = { cat: '🐈‍⬛', ghost: '👻', witch: '🧙', pumpkin: '🎃' };
 
 const CHARACTER_IMAGE = {
-  cat: 'assets/images/character/cat.png',
+  cat: 'assets/images/character/cat.webp',
 
-  ghost: 'assets/images/character/ghost.png',
+  ghost: 'assets/images/character/ghost.webp',
 
-  witch: 'assets/images/character/witch.png',
+  witch: 'assets/images/character/witch.webp',
 
-  pumpkin: 'assets/images/character/pumpkin.png',
+  pumpkin: 'assets/images/character/pumpkin.webp',
 };
 
 function makePassengerAvatar(character) {

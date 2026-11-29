@@ -41,7 +41,7 @@ const PotionGame = (() => {
                 </p>
 
                 <div class="potion-cauldron" aria-hidden="true">
-                    <img class="potion-cauldron-art" src="assets/images/potion/potion_cauldron_idle.png" alt="보글보글 끓는 묘약 항아리">
+                    <img class="potion-cauldron-art" src="assets/images/potion/potion_cauldron_idle.webp" alt="보글보글 끓는 묘약 항아리">
                 </div>
 
                 <div class="potion-status">
@@ -73,7 +73,7 @@ const PotionGame = (() => {
     const setCauldronArt = (activePotion) => {
       cauldronArt.src = `assets/images/potion/potion_cauldron_${
         activePotion ? 'active' : 'idle'
-      }.png`;
+      }.webp`;
       cauldronArt.alt = activePotion
         ? '마법 연기가 피어오르는 묘약 항아리'
         : '보글보글 끓는 묘약 항아리';

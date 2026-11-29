@@ -8,19 +8,19 @@ const CandyGame = (() => {
       id: 'lollipop',
       emoji: '🍭',
       name: '막대사탕',
-      image: './assets/images/candy/candy_lollipop.png',
+      image: './assets/images/candy/candy_lollipop.webp',
     },
     {
       id: 'wrapped',
       emoji: '🍬',
       name: '포장 사탕',
-      image: './assets/images/candy/candy_wrapped.png',
+      image: './assets/images/candy/candy_wrapped.webp',
     },
     {
       id: 'chocolate',
       emoji: '🍫',
       name: '초콜릿',
-      image: './assets/images/candy/candy_chocolate.png',
+      image: './assets/images/candy/candy_chocolate.webp',
     },
   ];
   let cleanup = () => {};

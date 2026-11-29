@@ -30,7 +30,7 @@
   }
   function ghostArt(ghost, reflected) {
     const suffix = ghost.variant === 0 ? 'original' : `variant_${ghost.variant}`;
-    const src = `${ASSET_ROOT}ghost_${ghost.sprite}_${suffix}.png`;
+    const src = `${ASSET_ROOT}ghost_${ghost.sprite}_${suffix}.webp`;
     return `<span class="ghost-art ${reflected ? 'ghost-art-reflected' : ''}">
       <img class="ghost-sprite" src="${src}" alt="${reflected ? '연못에 비친 유령' : '연못 위 유령'}" draggable="false">
     </span>`;

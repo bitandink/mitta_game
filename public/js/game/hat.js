@@ -62,8 +62,8 @@ const HatGame = (() => {
       button.style.left = slotLeft(i, count);
       button.setAttribute('aria-label', `${i + 1}번 모자`);
       button.innerHTML = `
-        <span class="hat-orb" aria-hidden="true"><img src="assets/images/hat/hat_orb.png" alt=""></span>
-        <span class="hat-icon" aria-hidden="true"><img src="assets/images/hat/hat_hat.png" alt=""></span>`;
+        <span class="hat-orb" aria-hidden="true"><img src="assets/images/hat/hat_orb.webp" alt=""></span>
+        <span class="hat-icon" aria-hidden="true"><img src="assets/images/hat/hat_hat.webp" alt=""></span>`;
       button.addEventListener('click', () => choose(i));
       area.appendChild(button);
     }

@@ -30,7 +30,8 @@ export default async function handler(req,res){
  if(!['POST','GET'].includes(req.method))return fail(res,405,'지원하지 않는 요청입니다.');
  if(!sameOrigin(req))return fail(res,403,'요청 출처가 올바르지 않습니다.');
  try{
-  if(!allowed(cookie(req),await state()))return fail(res,401,'탑승코드 인증이 필요합니다.');
+  const gateSession=cookie(req),gate=await state(gateSession);
+  if(!allowed(gateSession,gate))return fail(res,401,'탑승코드 인증이 필요합니다.');
   const action=req.method==='GET'?'me':req.body?.action;
   if(action==='register'){
    if(req.method!=='POST')return fail(res,405,'잘못된 요청입니다.');
@@ -42,11 +43,8 @@ export default async function handler(req,res){
    const duplicate=await one(`passenger_credentials?password_lookup=eq.${passwordLookup}&select=passenger_id`);
    if(duplicate)return fail(res,409,'이 닉네임과 비밀번호 조합은 이미 등록되어 있습니다. 다른 비밀번호를 사용해 주세요.');
    const id=randomUUID();
-   await db('game_passengers',{method:'POST',body:JSON.stringify({id,nickname,character})});
-   try{
-    await db('game_progress',{method:'POST',body:JSON.stringify({passenger_id:id,completed_stages:[],rune_puzzle:puzzle})});
-    await db('passenger_credentials',{method:'POST',body:JSON.stringify({passenger_id:id,recovery_hash:null,password_lookup:passwordLookup,password_hash:hashSecret(password)})});
-   }catch(e){await db(`game_passengers?id=eq.${id}`,{method:'DELETE'}).catch(()=>{});throw e;}
+   if(gate.passenger_id||gate.nickname!==nickname)return fail(res,403,'이 코드에 지정된 신규 승객만 등록할 수 있습니다.');
+   await db('rpc/mitta_register_personal',{method:'POST',body:JSON.stringify({p_slot:gate.id,p_version:gateSession.v,p_id:id,p_nickname:nickname,p_character:character,p_puzzle:puzzle,p_lookup:passwordLookup,p_password:hashSecret(password)})});
    sessionCookie(res,id);return res.status(201).json({ok:true,...await profile(id)});
   }
   if(action==='login'){
@@ -54,7 +52,7 @@ export default async function handler(req,res){
    const password=req.body?.password;
    if(!validNickname(nickname)||!validPassword(password))return fail(res,400,'닉네임과 비밀번호를 확인해 주세요.');
    const credential=await one(`passenger_credentials?password_lookup=eq.${lookup(nickname,password)}&select=passenger_id,password_hash`);
-   if(!credential||!matchesHash(credential.password_hash,password))return fail(res,401,'닉네임 또는 비밀번호가 올바르지 않습니다.');
+   if(!credential||credential.passenger_id!==gate.passenger_id||!matchesHash(credential.password_hash,password))return fail(res,401,'닉네임 또는 비밀번호가 올바르지 않습니다.');
    const data=await profile(credential.passenger_id);
    if(!data||data.passenger.nickname.normalize('NFC')!==nickname)return fail(res,401,'닉네임 또는 비밀번호가 올바르지 않습니다.');
    sessionCookie(res,credential.passenger_id);return res.status(200).json({ok:true,...data});
@@ -69,6 +67,7 @@ export default async function handler(req,res){
    const matches=await db(`game_passengers?nickname=eq.${encodeURIComponent(nickname)}&select=id&limit=100`);
    let id=null;
    for(const candidate of matches||[]){
+    if(candidate.id!==gate.passenger_id)continue;
     const c=await one(`passenger_credentials?passenger_id=eq.${candidate.id}&select=recovery_hash,password_hash`);
     if(c?.password_hash)continue;
     if(matchesHash(c?.recovery_hash,recoveryCode)){id=candidate.id;break;}
@@ -79,7 +78,7 @@ export default async function handler(req,res){
    sessionCookie(res,id);return res.status(200).json({ok:true,...await profile(id)});
   }
   if(action==='logout'){clearCookie(res);return res.status(200).json({ok:true});}
-  const s=passengerSession(req);if(!s)return fail(res,401,'승객 인증이 필요합니다.');
+  const s=passengerSession(req);if(!s||s.id!==gate.passenger_id)return fail(res,401,'승객 인증이 필요합니다.');
   if(action==='me'){const data=await profile(s.id);return data?res.status(200).json({ok:true,...data}):fail(res,404,'승객을 찾지 못했습니다.');}
   if(action==='save'){
    const stages=req.body?.completedStages,revision=req.body?.revision;

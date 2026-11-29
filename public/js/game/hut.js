@@ -26,9 +26,9 @@ const HutGame = (() => {
   function ghostStep() { if (ended) return; let nx = enemy.x + enemy.dx, ny = enemy.y + enemy.dy; if (!inside(nx, ny) || grid[id(nx, ny)] === 1) { enemy.dx *= -1; nx = enemy.x + enemy.dx; } if (!inside(nx, ny) || grid[id(nx, ny)] === 1) { enemy.dy *= -1; ny = enemy.y + enemy.dy; nx = enemy.x; } if (!inside(nx, ny) || grid[id(nx, ny)] === 1) return; if (grid[id(nx, ny)] === 2) { lose(); return; } enemy.x = nx; enemy.y = ny; if (drawing && player.x === nx && player.y === ny) lose(); }
   // Stage 07 illustrated sprites (emoji fallback while images load)
   const spritePaths = {
-    broomIdle: 'assets/images/hut/broom_idle.png',
-    broomMove: 'assets/images/hut/broom_move.png',
-    ghost: 'assets/images/hut/ghost_lantern.png'
+    broomIdle: 'assets/images/hut/broom_idle.webp',
+    broomMove: 'assets/images/hut/broom_move.webp',
+    ghost: 'assets/images/hut/ghost_lantern.webp'
   };
   const sprites = {};
   for (const [key, src] of Object.entries(spritePaths)) {

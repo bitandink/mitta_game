@@ -1,6 +1,12 @@
-import {admin,db,state,noCache,method,sha} from './_lib.mjs';
-export default async function handler(req,res){noCache(res);if(!admin(req))return res.status(403).json({error:'관리자 키가 올바르지 않습니다.'});try{
- if(req.method==='GET'){const gate=await state();const codes=await db('mitta_codes?select=label,code_hash,activated_at,retired_at&order=created_at.asc');return res.status(200).json({gate,codes})}
- if(!method(req,res,'POST'))return;const hash=String(req.body?.hash||'');if(!/^[a-f0-9]{64}$/.test(hash))return res.status(400).json({error:'코드 해시를 선택해 주세요.'});
- const result=await db('rpc/mitta_activate_code',{method:'POST',body:JSON.stringify({p_hash:hash})});return res.status(200).json({ok:true,result});
- }catch(e){console.error(e);return res.status(503).json({error:'관리자 작업 실패'})}}
+import {randomBytes} from 'node:crypto';
+import {admin,db,noCache,method,sha} from './_lib.mjs';
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export default async function handler(req,res){noCache(res);if(!admin(req))return res.status(403).json({error:'관리자 키 오류'});try{
+ if(req.method==='GET'){const slots=await db('mitta_personal_codes?select=id,nickname,passenger_id,expires_at,blocked,version&order=nickname.asc');const passengers=await db('game_passengers?select=id,nickname,created_at&order=nickname.asc');return res.status(200).json({slots,passengers});}
+ if(!method(req,res,'POST'))return;const {action,id,passengerId}=req.body||{};const expiry=new Date(req.body?.expiresAt);const validExpiry=Number.isFinite(+expiry)&&+expiry>Date.now();
+ if(action==='issue'){let nickname=String(req.body.nickname||'').trim().normalize('NFC');if(passengerId){if(!uuid.test(passengerId))return res.status(400).json({error:'승객 ID 오류'});const [p]=await db(`game_passengers?id=eq.${passengerId}&select=nickname`);if(!p)return res.status(404).json({error:'승객 없음'});nickname=p.nickname;}if(!nickname||[...nickname].length>12||!validExpiry)return res.status(400).json({error:'닉네임 및 만료일 확인'});const code='MITTA-'+randomBytes(16).toString('hex').toUpperCase();await db('mitta_personal_codes',{method:'POST',body:JSON.stringify({nickname,passenger_id:passengerId||null,code_hash:sha(code),expires_at:expiry.toISOString()})});return res.status(200).json({code,nickname});}
+ if(!uuid.test(id||''))return res.status(400).json({error:'코드 ID 오류'});
+ if(action==='rotate'){if(!validExpiry)return res.status(400).json({error:'만료일 확인'});const code='MITTA-'+randomBytes(16).toString('hex').toUpperCase();await db('rpc/mitta_rotate_personal',{method:'POST',body:JSON.stringify({p_id:id,p_hash:sha(code),p_exp:expiry.toISOString()})});return res.status(200).json({code});}
+ if(action==='extend'||action==='block'||action==='unblock'){if(action==='extend'&&!validExpiry)return res.status(400).json({error:'만료일 확인'});if(action==='extend')await db(`mitta_personal_codes?id=eq.${id}`,{method:'PATCH',body:JSON.stringify({expires_at:expiry.toISOString()})});else await db('rpc/mitta_block_personal',{method:'POST',body:JSON.stringify({p_id:id,p_block:action==='block'})});return res.status(200).json({ok:true});}
+ return res.status(400).json({error:'잘못된 작업'});
+ }catch(e){console.error(e);return res.status(503).json({error:'관리 작업 실패 (중복 발급 또는 DB 설정 확인)'})}}

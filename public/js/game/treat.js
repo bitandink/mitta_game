@@ -87,7 +87,7 @@ const TreatGame = (() => {
         <div class="treat-house" data-house="${i}"><span class="treat-house-number">${
           i + 1
         }번</span>
-        <img class="treat-house-art is-unknown" src="assets/images/treat/house_red.png" alt="아직 색을 모르는 집" />
+        <img class="treat-house-art is-unknown" src="assets/images/treat/house_red.webp" alt="아직 색을 모르는 집" />
         <span class="treat-house-label">색깔 ?</span><span class="treat-house-resident">주민 ?</span></div>`,
       ).join('')}</div>
       <div class="treat-clues"><h3>📜 주민들이 남긴 여섯 개의 단서</h3><ol>${clues
@@ -140,7 +140,7 @@ const TreatGame = (() => {
         ? `${resident.emoji} ${resident.name}`
         : '주민 ?';
       const art = house.querySelector('.treat-house-art');
-      art.src = `assets/images/treat/house_${color ? color.id : 'red'}.png`;
+      art.src = `assets/images/treat/house_${color ? color.id : 'red'}.webp`;
       art.classList.toggle('is-unknown', !color);
       art.alt = color ? `${color.name} 일러스트` : '아직 색을 모르는 집';
     });

@@ -12,10 +12,10 @@ const CaveGame = (() => {
 
   // Stage 2 art assets (relative to index.html)
   const ART = {
-    safe: 'assets/images/cave/cave_safe.png',
-    warning: 'assets/images/cave/cave_warning.png',
-    danger: 'assets/images/cave/cave_lava.png',
-    player: 'assets/images/cave/cave_witch.png',
+    safe: 'assets/images/cave/cave_safe.webp',
+    warning: 'assets/images/cave/cave_warning.webp',
+    danger: 'assets/images/cave/cave_lava.webp',
+    player: 'assets/images/cave/cave_witch.webp',
   };
   const FALLBACK = { safe: '🪨', warning: '⚠️', danger: '🔥', player: '🧙' };
   const sprite = (key) =>

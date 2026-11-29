@@ -15,7 +15,7 @@ const MoonGame = (() => {
     timers = [];
   };
   const image = (id, cls = '') =>
-    `<img class="${cls}" src="${ASSET}rune${id}.png" alt="${id}번 룬" draggable="false">`;
+    `<img class="${cls}" src="${ASSET}rune${id}.webp" alt="${id}번 룬" draggable="false">`;
   function start(container, onComplete, opts = {}) {
     stop();
     root = container;
@@ -33,7 +33,7 @@ const MoonGame = (() => {
   function intro() {
     root.innerHTML = `<section class="moon-game moon-puzzle">
       <header class="moon-heading"><h3>🌙 달빛 전망대 · 마지막 마법진</h3><p>탐험일지의 힌트를 따라 여섯 룬을 순서대로 올려주세요.</p></header>
-      <div class="moon-altar-wrap"><img class="moon-altar-idle" src="${ASSET}altar_idle.png" alt="여섯 개의 룬 홈이 있는 마법진"><img class="moon-altar-active" src="${ASSET}altar_activated.png" alt="" aria-hidden="true"><div class="moon-sockets" aria-label="여섯 룬 홈"></div></div>
+      <div class="moon-altar-wrap"><img class="moon-altar-idle" src="${ASSET}altar_idle.webp" alt="여섯 개의 룬 홈이 있는 마법진"><img class="moon-altar-active" src="${ASSET}altar_activated.webp" alt="" aria-hidden="true"><div class="moon-sockets" aria-label="여섯 룬 홈"></div></div>
       <p class="moon-status" role="status" aria-live="polite"></p><div class="moon-rune-picker" aria-label="룬 선택"></div>
       <div class="moon-controls"><button type="button" data-act="undo">↶ 하나 지우기</button><button type="button" data-act="reset">초기화</button><button type="button" data-act="journal">📜 탐험일지</button><button type="button" class="moon-primary" data-act="check">✨ 마법진 활성화</button></div></section>`;
     root.querySelector('[data-act="undo"]').onclick = () => {
@@ -63,7 +63,7 @@ const MoonGame = (() => {
       b.setAttribute('aria-label', `${i + 1}번째 홈 ${selected[i] || '비어 있음'}`);
       if (selected[i]) {
         const im = document.createElement('img');
-        im.src = `${ASSET}rune${selected[i]}.png`;
+        im.src = `${ASSET}rune${selected[i]}.webp`;
         im.alt = `${selected[i]}번 룬`;
         b.append(im);
       } else b.innerHTML = '<span>✧</span>';
@@ -152,7 +152,7 @@ const MoonGame = (() => {
       if (!scene) return;
       scene.className = 'moon-scene moon-flight';
       scene.innerHTML =
-        '<img class="moon-flight-picture moon-cabin-picture" src="assets/images/mittaair_cabin.png" alt="승객들이 짐을 선반에 올리고 좌석에 앉아 출발을 준비하는 미타에어 기내">';
+        '<img class="moon-flight-picture moon-cabin-picture" src="assets/images/mittaair_cabin.webp" alt="승객들이 짐을 선반에 올리고 좌석에 앉아 출발을 준비하는 미타에어 기내">';
       root.querySelector('.moon-cinema-caption').textContent =
         '✈️ 우리 비행기는 잠시 후 새로운 모험을 향해 출발합니다.';
     }, 7600);
@@ -162,7 +162,7 @@ const MoonGame = (() => {
     if (!root) return;
     clear();
     root.innerHTML = `<section class="moon-game moon-finale">
-      <div class="moon-finale-sky"><img class="moon-finale-plane" src="${END}ending_mittaair.png" alt="별빛 구름 사이를 비행하는 미타에어"><div class="moon-finale-cloud"></div></div>
+      <div class="moon-finale-sky"><img class="moon-finale-plane" src="${END}ending_mittaair.webp" alt="별빛 구름 사이를 비행하는 미타에어"><div class="moon-finale-cloud"></div></div>
       <div class="moon-announcement"><div class="moon-announcement-label">✈️ MITTA'S AIRLINE · 기내 안내 방송</div><h3>승객 여러분, 편안한 여행 되셨습니까?</h3><p>미타에어와 함께한 할로윈섬에서의 특별한 모험이 이제 막을 내립니다.</p><p>우리 비행기는 잠시 후 할로윈섬을 떠나 새로운 모험을 향해 출발할 예정입니다.</p><p>탑승 후 좌석에 앉아 안전벨트를 착용해 주시기 바랍니다.</p><p>오늘 밤 모은 작은 용기와 반짝이는 추억들이 앞으로의 여행에도 함께하기를 바랍니다.</p><strong>다음 모험에서도 다시 만나 뵙겠습니다. ✨</strong></div>
       <div class="moon-embedded-certificate"><h3>🎫 할로윈섬 탑승인증서</h3><p>HALLOWEEN ISLAND · 13 / 13 COMPLETE</p><p>모든 마법의 룬을 해독하고 여행을 완료했습니다.</p><button type="button" class="moon-primary" data-act="certificate">정식 탑승인증서 보기</button></div>
       <div class="moon-controls"><button type="button" data-act="replay">↻ 엔딩 다시 보기</button></div></section>`;
