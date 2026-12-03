@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./css/layout.css">
     <link rel="stylesheet" href="./css/game.css">
     <link rel="stylesheet" href="./css/minigames.css">
+    <link rel="stylesheet" href="./css/ranking.css">
 </head>
 <body>
     <!-- 01. 게임 헤더 -->
@@ -21,6 +22,8 @@
         <div class="game_navigation row">
             <div class="nickname"><span id="passengerName">승객: 탑승 대기 중</span><button type="button" id="changePassengerButton" class="passenger-change">승객 변경</button></div>
             <div class="star_point">
+                <button type="button" id="rankingButton">🏆 명예의 전당</button>
+                <button type="button" id="profileButton">✈ 승객 여권</button>
                 <span id="starCount">⭐ 0 / 13</span>
                 <button type="button" id="journalButton">📜 단서 수첩 <span id="journalCount">0 / 12</span></button>
                 <button type="button" id="certificateButton" disabled>탑승 인증서</button>
@@ -113,6 +116,7 @@
     <script src="./js/game/moon.js"></script>
     <!-- 05. 공통 게임 제어 -->
     <script src="./js/script.js"></script>
+    <script src="./js/ranking.js"></script>
     <!-- 공용 입장코드 변경 확인 -->
     <script src="/gate-watch.js" defer></script>
 </body>

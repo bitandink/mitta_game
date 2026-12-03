@@ -108,7 +108,7 @@ const MoonGame = (() => {
       return;
     }
     done = true;
-    if (typeof finish === 'function') finish();
+    if (typeof finish === 'function') finish([...selected]);
     root.querySelector('.moon-altar-wrap')?.classList.add('activated');
     status.textContent = '✨ 여섯 룬이 공명합니다! 달빛의 마법이 완성되었어요!';
     root

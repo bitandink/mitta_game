@@ -338,7 +338,18 @@ async function openCheckin() {
   }
   currentPassenger = null; completedStages = [];
   main.inert = true; document.body.classList.add('checkin-active'); checkinOverlay.hidden = false;
-  checkinForm.reset(); checkinMessage.textContent = ''; renderPassengerList(); checkinNickname.focus();
+  checkinForm.reset(); checkinMessage.textContent = ''; renderPassengerList();
+  checkinForm.style.display='none'; restoreWrap.style.display='none'; migrationWrap.style.display='none';
+  try {
+    const info=await passengerApi('checkin');
+    const form=info.mode==='register'?checkinForm:info.mode==='login'?restoreWrap.querySelector('form'):migrationWrap.querySelector('form');
+    const nick=info.mode==='register'?checkinNickname:form.elements.nickname;
+    nick.value=info.nickname; nick.readOnly=true;
+    if(info.mode==='register')checkinForm.style.display='';
+    else if(info.mode==='login')restoreWrap.style.display='';
+    else {migrationWrap.style.display='';migrationWrap.open=true;}
+    form.querySelector('input[type=password]')?.focus();
+  } catch(e) { const msg=document.createElement('p');msg.textContent='탑승 정보 확인 실패: '+e.message;const retry=document.createElement('button');retry.textContent='다시 확인';retry.onclick=()=>{msg.remove();retry.remove();openCheckin();};checkinForm.after(msg,retry); }
 }
 checkinForm.addEventListener('submit', async event => {
   event.preventDefault(); if (passengerBusy) return;
@@ -374,12 +385,14 @@ saveExitButton.addEventListener('click', async () => {
 function enqueueProgressSave() {
   if (!currentPassenger) return pendingSave;
   const id = currentPassenger.id;
-  const snapshot = [...completedStages];
   pendingSave = pendingSave.catch(()=>{}).then(async () => {
     if (!currentPassenger || currentPassenger.id !== id) throw Error('승객이 변경되었습니다.');
     saving = true; showSaveStatus('☁️ 저장 중...');
     try {
-      const result = await passengerApi('save',{completedStages:snapshot,revision:passengerRevision});
+      const result = await passengerApi('save',{completedStages:[...completedStages],revision:passengerRevision});
+      completedStages = sanitizeProgress(result.progress.completed_stages);
+      currentPassenger.completedStages = [...completedStages];
+      updateProgress();
       passengerRevision = result.progress.revision;
       currentPassenger.revision = passengerRevision;
       saveError = null; showSaveStatus('☁️ 저장 완료');
@@ -446,18 +459,29 @@ function updateProgress() {
   });
 }
 
-function completeStage(id) {
-  if (!Object.hasOwn(stages,id) || completedStages.includes(id)) return;
-  completedStages.push(id);
-  if (currentPassenger) currentPassenger.completedStages = [...completedStages];
-  updateProgress();
-  enqueueProgressSave().catch(error => {
-    console.error('스테이지 DB 저장 실패',error);
-    alert(`⚠️ 완료 기록을 DB에 저장하지 못했습니다.\n승객 변경이나 페이지 종료 전에 다시 저장해 주세요.\n${error.message}`);
+let rankedGeneration = 0;
+function completeStage(id, token, answer, passengerId) {
+  if (!currentPassenger || currentPassenger.id !== passengerId) return;
+  pendingSave = pendingSave.catch(()=>{}).then(async()=>{
+    if (!currentPassenger || currentPassenger.id !== passengerId) return;
+    const wasCleared = completedStages.includes(id);
+    try {
+      const result = await passengerApi('finishRanked',{stage:id,token,answer});
+      completedStages = sanitizeProgress(result.progress.completed_stages);
+      passengerRevision = result.progress.revision;
+      currentPassenger.completedStages = [...completedStages];
+      currentPassenger.revision = passengerRevision;
+      updateProgress(); showSaveStatus('☁️ 기록 및 마일리지 저장 완료');
+      if (!wasCleared && id !== 'moon' && currentStage === id && runeClues()[id]) showClueReward(id);
+    } catch(e) {
+      // A lost response may have committed; reload authoritative progress.
+      try { const data=await passengerApi('me'); completedStages=sanitizeProgress(data.progress.completed_stages); passengerRevision=data.progress.revision; currentPassenger.completedStages=[...completedStages]; currentPassenger.revision=passengerRevision; updateProgress(); } catch {}
+      showSaveStatus('⚠️ 기록 저장 확인 필요'); alert('기록 저장을 확인하지 못했습니다. 다시 플레이하거나 기록을 확인해 주세요.');
+    }
   });
-  if (id !== 'moon' && runeClues()[id] && currentStage === id) showClueReward(id);
 }
 function stopGames() {
+  rankedGeneration++;
   if (typeof CandyGame !== 'undefined') CandyGame.stop();
 
   if (typeof CaveGame !== 'undefined') CaveGame.stop();
@@ -752,7 +776,7 @@ function saveBoardingPassPNG(passengerName) {
   } else download(canvas.toDataURL('image/png'));
 }
 
-function startStageGame(stage) {
+async function startStageGame(stage) {
   const games = {
     candy: typeof CandyGame !== 'undefined' ? CandyGame : null,
 
@@ -781,20 +805,25 @@ function startStageGame(stage) {
     moon: typeof MoonGame !== 'undefined' ? MoonGame : null,
   };
 
-  if (stage === 'moon') {
-    MoonGame.start(modalBody, () => completeStage('moon'), {
-      completed: completedStages.includes('moon'),
-
-      puzzle: passengerRunePuzzle(),
-
-      onCertificate: openCertificate,
-    });
-
-    return;
+  if (stage === 'moon' && completedStages.includes('moon')) {
+    MoonGame.start(modalBody, ()=>{}, {completed:true,puzzle:passengerRunePuzzle(),onCertificate:openCertificate});
+    const replay=document.createElement('button'); replay.textContent='룬 퍼즐 기록 도전'; replay.onclick=()=>startRankedGame(); modalBody.prepend(replay);
+  } else await startRankedGame();
+  async function startRankedGame(){
+    const generation=++rankedGeneration, passengerId=currentPassenger.id;
+    modalBody.textContent='탑승 기록 준비 중…';
+    try {
+      await pendingSave.catch(()=>{});
+      if(generation!==rankedGeneration)return;
+      const {token}=await passengerApi('startRanked',{stage});
+      if(generation!==rankedGeneration||currentStage!==stage||currentPassenger?.id!==passengerId)return;
+      let sent=false;
+      const finish=answer=>{if(sent||generation!==rankedGeneration)return;sent=true;completeStage(stage,token,stage==='moon'?answer:null,passengerId);};
+      if(stage==='moon') MoonGame.start(modalBody,finish,{completed:false,puzzle:passengerRunePuzzle(),onCertificate:openCertificate});
+      else if(games[stage]) games[stage].start(modalBody,finish);
+    } catch(e){if(generation===rankedGeneration)modalBody.textContent='기록 서버 연결 실패: '+e.message;}
   }
 
-  if (games[stage]) games[stage].start(modalBody, () => completeStage(stage));
-  else modalBody.textContent = '🎃 이곳의 미니게임은 준비 중입니다!';
 }
 
 function openStage(button) {
