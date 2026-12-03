@@ -423,10 +423,15 @@ restoreWrap.querySelector('form').addEventListener('submit', async event => {
   msg.textContent = '불러오는 중...';
   try {
     const data = await passengerApi('login',{nickname:form.elements.nickname.value.trim(),password:form.elements.password.value});
-    form.reset(); setPassenger(progressFromServer(data));
+    form.reset(); if(data.resetRequired){restoreWrap.style.display='none';showPasswordChange(true);}else setPassenger(progressFromServer(data));
   } catch(e) { msg.textContent = `로그인 실패: ${e.message}`; }
   finally { passengerBusy = false; }
 });
+const passwordWrap=document.createElement('div');passwordWrap.hidden=true;passwordWrap.innerHTML='<h3>비밀번호 변경</h3><form><input name="old" type="password" autocomplete="current-password" placeholder="현재 또는 임시 비밀번호" required minlength="8" maxlength="128"><input name="next" type="password" autocomplete="new-password" placeholder="새 비밀번호" required minlength="8" maxlength="128"><input name="again" type="password" autocomplete="new-password" placeholder="새 비밀번호 확인" required minlength="8" maxlength="128"><button class="checkin-submit">비밀번호 변경</button></form><p role="status"></p><button type="button" class="cancel-password">취소 / 다시 로그인</button>';restoreWrap.after(passwordWrap);
+function showPasswordChange(required){passwordWrap.hidden=false;passwordWrap.dataset.required=String(required);passwordWrap.querySelector('form').reset();passwordWrap.querySelector('p').textContent=required?'임시 비밀번호를 변경해야 탑승할 수 있습니다.':'';checkinOverlay.hidden=false;main.inert=true;document.body.classList.add('checkin-active');checkinForm.style.display='none';restoreWrap.style.display='none';migrationWrap.style.display='none';}
+passwordWrap.querySelector('.cancel-password').onclick=async()=>{if(passengerBusy)return;passwordWrap.hidden=true;if(currentPassenger){setPassenger(currentPassenger);}else{await passengerApi('logout');await openCheckin();}};
+passwordWrap.querySelector('form').onsubmit=async e=>{e.preventDefault();if(passengerBusy)return;const f=e.currentTarget,msg=passwordWrap.querySelector('p');if(f.elements.next.value!==f.elements.again.value){msg.textContent='새 비밀번호 확인이 다릅니다.';return;}passengerBusy=true;try{const d=await passengerApi('changePassword',{currentPassword:f.elements.old.value,newPassword:f.elements.next.value});f.reset();passwordWrap.hidden=true;setPassenger(progressFromServer(d));showSaveStatus('비밀번호 변경 완료');}catch(err){msg.textContent=err.message;}finally{passengerBusy=false;}};
+const passwordButton=document.createElement('button');passwordButton.type='button';passwordButton.textContent='비밀번호 변경';changePassengerButton.after(passwordButton);passwordButton.onclick=()=>{if(currentPassenger&&!passengerBusy)showPasswordChange(false);};
 // One-time migration for accounts created with recovery codes in the old version.
 const migrationWrap=document.createElement('details');
 migrationWrap.style.cssText='margin-top:12px;font-size:12px;';
