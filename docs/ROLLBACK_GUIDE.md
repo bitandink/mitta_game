@@ -1,0 +1,3 @@
+# Rollback
+Before migration, export schema and data using authorized Supabase backup tools; verify restoration on a separate project. Record deployed commit and migration version. Never commit exports or secrets.
+If SQL fails, the explicit transaction rolls back. If deployment fails, revert to the previous compatible deployment. Reapplying accounts_v212.sql restores previous function definitions but does not undo data changes (blocked codes, cleared grace, invalidated attempts or rebinds). For data recovery use verified backup/PITR where available; restore to staging first and reconcile newer writes. Do not restore old credentials casually. No automatic unmerge exists.

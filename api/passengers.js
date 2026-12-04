@@ -61,10 +61,11 @@ export default async function handler(req,res){
    if(!validNickname(nickname)||!validPassword(password))return fail(res,400,'닉네임과 비밀번호를 확인해 주세요.');
    if(!account)return fail(res,403,'신규 승객 코드입니다. 최초 탑승 수속을 진행해 주세요.');
    const credential=await one(`passenger_credentials?passenger_id=eq.${account.id}&select=passenger_id,password_hash,reset_required,reset_expires_at`);
-   if(!credential||credential.passenger_id!==gate.passenger_id||!matchesHash(credential.password_hash,password))return fail(res,401,'닉네임 또는 비밀번호가 올바르지 않습니다.');
+   if(!credential||credential.passenger_id!==gate.passenger_id||!matchesHash(credential.password_hash,password)){console.warn('Passenger login rejected',{reason:!credential?'missing_credentials':credential.passenger_id!==gate.passenger_id?'slot_mismatch':'password_mismatch',passengerId:account.id});return fail(res,401,'닉네임 또는 비밀번호가 올바르지 않습니다.');}
    const data=await profile(credential.passenger_id);
-   if(!data||data.passenger.nickname.normalize('NFC')!==nickname)return fail(res,401,'닉네임 또는 비밀번호가 올바르지 않습니다.');
-   if(credential.reset_required&&Date.parse(credential.reset_expires_at)<=Date.now())return fail(res,403,'임시 비밀번호가 만료되었습니다. 관리자에게 문의하세요.');
+   if(!data){console.warn('Passenger login rejected',{reason:'missing_profile_or_progress',passengerId:account.id});return fail(res,409,'승객 기록을 찾을 수 없습니다. 관리자에게 문의하세요.');}
+   if(data.passenger.nickname.trim().normalize('NFC')!==nickname){console.warn('Passenger login rejected',{reason:'nickname_mismatch',passengerId:account.id});return fail(res,401,'닉네임 또는 비밀번호가 올바르지 않습니다.');}
+   if(credential.reset_required&&!(Date.parse(credential.reset_expires_at)>Date.now()))return fail(res,403,'임시 비밀번호가 만료되었습니다. 관리자에게 문의하세요.');
    sessionCookie(res,credential.passenger_id,account.session_version);return res.status(200).json({ok:true,...data,resetRequired:credential.reset_required});
   }
   // Existing passengers can migrate without losing their original saved progress.
@@ -94,10 +95,11 @@ export default async function handler(req,res){
    if(!validPassword(old)||!validPassword(next)||old===next)return fail(res,400,'현재 비밀번호와 다른 새 비밀번호(8~128자)를 입력하세요.');
    if(!await db('rpc/mitta_auth_limit',{method:'POST',body:JSON.stringify({p_slot:gate.id})}))return fail(res,429,'10분 후 다시 시도하세요.');
    if(!matchesHash(credential?.password_hash,old))return fail(res,401,'현재 비밀번호 오류');
-   if(credential.reset_required&&Date.parse(credential.reset_expires_at)<=Date.now())return fail(res,403,'임시 비밀번호 만료');
+   if(credential.reset_required&&!(Date.parse(credential.reset_expires_at)>Date.now()))return fail(res,403,'임시 비밀번호 만료');
    const version=await db('rpc/mitta_change_password',{method:'POST',body:JSON.stringify({p_id:s.id,p_old_hash:credential.password_hash,p_hash:hashSecret(next),p_version:account.session_version})});
    sessionCookie(res,s.id,version);return res.status(200).json({ok:true,...await profile(s.id)});
   }
+  if(!credential?.password_hash)return fail(res,401,'승객 인증 정보가 없습니다.');
   if(credential?.reset_required)return fail(res,403,'비밀번호를 먼저 변경하세요.');
   if(action==='me'){const data=await profile(s.id);return data?res.status(200).json({ok:true,...data}):fail(res,404,'승객을 찾지 못했습니다.');}
   if(action==='rankings'){
